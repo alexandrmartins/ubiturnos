@@ -62,6 +62,46 @@ O bot envia uma mensagem com as opções atuais assim que a primeira verificaç�
 
 Todas são obrigatórias. Se um valor tiver caracteres especiais, como `$` ou `#`, põe-no entre plicas: `UBI_PASS='...'`.
 
+### Ano, semestre e turnos
+
+Escolhem-se com comandos no Telegram, sem reiniciar o contentor:
+
+| Comando | O que faz |
+|---|---|
+| `/config` | Mostra a configuração atual |
+| `/ano 2026/27` | Escolhe o ano letivo |
+| `/semestre 1` | Escolhe o semestre |
+| `/turnos` | Lista os turnos da última verificação |
+| `/turno 17859 PL2 PL1` | Define os turnos preferidos, por ordem |
+| `/remover 17859` | Esquece uma disciplina |
+| `/auto on` | Liga a inscrição automática (`/auto off` desliga) |
+| `/verificar` | Verifica já |
+
+O bot avisa quando abre um turno preferido. Mudar de ano ou de semestre limpa as preferências e desliga a inscrição automática.
+
+Tudo fica guardado em `config/config.json`, que também podes editar à mão:
+
+```json
+{
+  "ano": "2026/27",
+  "semestre": 1,
+  "auto": false,
+  "turnos": {
+    "17859-PL": ["PL2", "PL1"]
+  }
+}
+```
+
+### Inscrição automática
+
+Está desligada por omissão: o bot só avisa. Com `/auto on`, inscreve-te no melhor turno preferido que estiver livre.
+
+- Só escolhe turnos da tua lista. Não verifica sobreposições no horário.
+- Se já tiveres um turno do mesmo tipo nessa disciplina, não faz nada. Nunca troca nem remove inscrições.
+- Depois de inscrever, relê o site e diz-te se a inscrição ficou confirmada.
+
+Só o dono do bot pode dar ordens. Se `TELEGRAM_CHAT_ID` for um grupo, define também `TELEGRAM_USER_ID` no `.env`.
+
 O intervalo entre verificações está na constante `MINUTOS`, em `monitor_ubi.py`.
 
 ## Comandos úteis

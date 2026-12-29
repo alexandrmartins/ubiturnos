@@ -4,3 +4,4 @@
 *.png
 *.log
 __pycache__/
+config/
