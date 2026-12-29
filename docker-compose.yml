@@ -1,0 +1,10 @@
+version: '3.8'
+
+services:
+  ubiturnos:
+    build: .
+    container_name: ubiturnos_telegram
+    restart: unless-stopped
+    env_file:
+      - .env
+    shm_size: '2gb'
